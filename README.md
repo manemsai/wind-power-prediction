@@ -1,95 +1,71 @@
 # Wind Power Forecasting Application
 
-## Overview
-This project involves the development and deployment of a **wind power forecasting application** leveraging **machine learning** and **deep learning** techniques. The application predicts wind power using key variables such as wind speed, wind direction, and theoretical power. A user-friendly web interface was built using **Streamlit** for real-time predictions.
-
----
-
-## Features
-- **Machine Learning Models**:
-  - Implemented models like Linear Regression, XGBoost, and Ensemble methods.
-  - Achieved **R² = 0.9667** with effective hyperparameter tuning and cross-validation.
-
-- **Deep Learning Models**:
-  - Developed and optimized neural network architectures:
-    - Single Hidden Layer.
-    - Multiple Hidden Layers.
-    - Long Short-Term Memory (LSTM) networks.
-  - Best LSTM model achieved **R² = 0.92**.
-
-- **Time Series Analysis**:
-  - Incorporated temporal dependencies to improve prediction accuracy.
-
-- **Feature Engineering**:
-  - Conducted advanced preprocessing, including:
-    - Multivariate signal decomposition.
-    - Variable selection.
-
-- **Web Application**:
-  - Designed a user-friendly interface using **Streamlit**.
-  - Integrated machine learning models for real-time wind power forecasts.
-
----
-
-## Technology Stack
-- **Programming Languages**: Python
-- **Machine Learning Libraries**: scikit-learn, XGBoost
-- **Deep Learning Libraries**: TensorFlow/Keras, PyTorch
-- **Web Framework**: Streamlit
-
----
+Forecasting wind turbine power output with machine learning and deep learning, served through a Streamlit web app for real-time prediction.
 
 ## Results
-- **Machine Learning Performance**:
-  - Achieved high prediction accuracy with Linear Regression and XGBoost (**R² = 0.9667**).
-- **Deep Learning Performance**:
-  - Best LSTM model demonstrated robust predictive capabilities (**R² = 0.92**).
 
----
+| Model | R² |
+| --- | --- |
+| Linear Regression / XGBoost (tuned, cross-validated) | **0.9667** |
+| LSTM (best deep learning model) | **0.92** |
+
+## Overview
+
+The application predicts wind power (LV ActivePower, kW) from wind speed, wind direction, the theoretical power curve, hour, month, and lag features from previous hours. It combines classical ML models, neural networks, and time-series feature engineering, with a Streamlit interface for interactive prediction.
+
+## Features
+
+- **Machine learning:** Linear Regression, XGBoost, and ensemble methods with hyperparameter tuning and cross-validation
+- **Deep learning:** single and multi hidden-layer networks and LSTM networks for temporal dependencies
+- **Feature engineering:** hourly aggregation, lag features (Lag_1, Lag_2), month/hour extraction, scaling, missing-value and outlier handling
+- **Web app:** Streamlit interface with model selection and real-time forecasts
+
+## Technology Stack
+
+- **Language:** Python
+- **ML:** scikit-learn, XGBoost
+- **Deep learning:** TensorFlow / Keras
+- **Web framework:** Streamlit
+- **Data:** Pandas, NumPy, Matplotlib, Seaborn
+
+## Dataset
+
+`WIND.csv` — 50,530 rows of 2018 wind turbine data at 10-minute intervals:
+
+| Column | Meaning |
+| --- | --- |
+| `Date/Time` | Timestamp |
+| `LV ActivePower (kW)` | Actual power generated (target) |
+| `Wind Speed (m/s)` | Wind speed at hub height |
+| `Theoretical_Power_Curve (KWh)` | Theoretical power from the turbine power curve |
+| `Wind Direction (°)` | Wind direction in degrees |
+
+The app aggregates the data to hourly averages and engineers lag features before training.
+
+## Repository Structure
+
+```text
+app.py                     Streamlit application (training + prediction UI)
+WIND.csv                   Turbine dataset (50,530 rows, 2018)
+best_lstm_model_0.92.h5    Trained LSTM model (R² 0.92)
+requirements.txt           Python dependencies
+```
 
 ## How to Run
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/username/wind-power-forecasting.git
-   cd wind-power-forecasting
-   ```
+```bash
+git clone https://github.com/manemsai/wind-power-prediction.git
+cd wind-power-prediction
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-2. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the Streamlit Application**:
-   ```bash
-   streamlit run app.py
-   ```
-
-4. **Access the Application**:
-   Open the URL displayed in your terminal (e.g., http://localhost:8501) in a web browser.
-5. **Access the Jupyternotebook**:
-   https://github.com/jothsnapraveena/wind-power-predictionproject
-
-
----
-
-## Dataset
-The dataset contains key variables for wind power forecasting, such as:
-- Wind Speed
-- Wind Direction
-- Theoretical Power
-
-The dataset was preprocessed to handle missing values, outliers
-
----
+Then open the URL shown in your terminal (usually http://localhost:8501).
 
 ## Skills Highlighted
-- Machine Learning (Linear Regression, XGBoost, Ensemble Methods)
-- Deep Learning (Neural Networks, LSTM)
-- Time Series Analysis
-- Streamlit Web Application Development
-- Feature Engineering
 
----
+Machine Learning (Linear Regression, XGBoost, Ensembles) · Deep Learning (Neural Networks, LSTM) · Time Series Analysis · Feature Engineering · Streamlit App Development
 
+## License
 
+MIT — see [LICENSE](LICENSE).
