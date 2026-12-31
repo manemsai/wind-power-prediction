@@ -1,57 +1,47 @@
-# Wind Power Forecasting Application
+# Wind Power Prediction
 
-Forecasting wind turbine power output with machine learning and deep learning, served through a Streamlit web app for real-time prediction.
+I built this to predict how much power a wind turbine will generate, using weather data like wind speed and direction. There's a Streamlit app where you can enter the values and get a prediction.
 
 ## Results
 
 | Model | R² |
 | --- | --- |
-| Linear Regression / XGBoost (tuned, cross-validated) | **0.9667** |
-| LSTM (best deep learning model) | **0.92** |
+| XGBoost | **0.9667** |
+| LSTM | **0.92** |
 
-## Overview
+I tried linear regression, XGBoost, a few neural networks, and an LSTM. XGBoost did the best, so that's the main model. The LSTM is also in the app if you want to compare.
 
-The application predicts wind power (LV ActivePower, kW) from wind speed, wind direction, the theoretical power curve, hour, month, and lag features from previous hours. It combines classical ML models, neural networks, and time-series feature engineering, with a Streamlit interface for interactive prediction.
+## What I did
 
-## Features
+- Cleaned the data and converted it from 10-minute readings to hourly averages
+- Added lag features (previous hour's power), hour, and month
+- Scaled the features and split the data by time, 80% train and 20% test
+- Tuned XGBoost with cross-validation
+- Trained an LSTM for the time-series side and saved it as `best_lstm_model_0.92.h5`
+- Built the Streamlit app around both models
 
-- **Machine learning:** Linear Regression, XGBoost, and ensemble methods with hyperparameter tuning and cross-validation
-- **Deep learning:** single and multi hidden-layer networks and LSTM networks for temporal dependencies
-- **Feature engineering:** hourly aggregation, lag features (Lag_1, Lag_2), month/hour extraction, scaling, missing-value and outlier handling
-- **Web app:** Streamlit interface with model selection and real-time forecasts
+## Data
 
-## Technology Stack
+`WIND.csv` has 50,530 rows of turbine data from 2018, recorded every 10 minutes.
 
-- **Language:** Python
-- **ML:** scikit-learn, XGBoost
-- **Deep learning:** TensorFlow / Keras
-- **Web framework:** Streamlit
-- **Data:** Pandas, NumPy, Matplotlib, Seaborn
-
-## Dataset
-
-`WIND.csv` — 50,530 rows of 2018 wind turbine data at 10-minute intervals:
-
-| Column | Meaning |
+| Column | What it is |
 | --- | --- |
 | `Date/Time` | Timestamp |
-| `LV ActivePower (kW)` | Actual power generated (target) |
-| `Wind Speed (m/s)` | Wind speed at hub height |
-| `Theoretical_Power_Curve (KWh)` | Theoretical power from the turbine power curve |
-| `Wind Direction (°)` | Wind direction in degrees |
+| `LV ActivePower (kW)` | Actual power generated. This is what we predict |
+| `Wind Speed (m/s)` | Wind speed |
+| `Theoretical_Power_Curve (KWh)` | Expected power from the turbine's power curve |
+| `Wind Direction (°)` | Wind direction |
 
-The app aggregates the data to hourly averages and engineers lag features before training.
-
-## Repository Structure
+## Files
 
 ```text
-app.py                     Streamlit application (training + prediction UI)
-WIND.csv                   Turbine dataset (50,530 rows, 2018)
-best_lstm_model_0.92.h5    Trained LSTM model (R² 0.92)
-requirements.txt           Python dependencies
+app.py                     Streamlit app
+WIND.csv                   Dataset
+best_lstm_model_0.92.h5    Trained LSTM model
+requirements.txt           Dependencies
 ```
 
-## How to Run
+## How to run
 
 ```bash
 git clone https://github.com/manemsai/wind-power-prediction.git
@@ -60,12 +50,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Then open the URL shown in your terminal (usually http://localhost:8501).
+Open the link it shows in the terminal, usually http://localhost:8501.
 
-## Skills Highlighted
+## Tools used
 
-Machine Learning (Linear Regression, XGBoost, Ensembles) · Deep Learning (Neural Networks, LSTM) · Time Series Analysis · Feature Engineering · Streamlit App Development
+Python, Pandas, NumPy, scikit-learn, XGBoost, TensorFlow/Keras, Streamlit, Matplotlib, Seaborn
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
